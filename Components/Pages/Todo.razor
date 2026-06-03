@@ -1,0 +1,113 @@
+﻿@page "/todo"
+@rendermode InteractiveServer
+
+@using BlazorToDO.Models
+@using BlazorToDO.Data
+@inject AppDbContext db
+
+<div class="todo-wrapper">
+
+    <div class="todo-header">
+        <h1>📝 Task Manager</h1>
+        
+    </div>
+
+    <div class="todo-card">
+
+        <input class="todo-input"
+               @bind="newTask"
+               placeholder="Enter your task..." />
+
+        <button class="btn add" @onclick="AddTask">
+            ➕ Add Task
+        </button>
+
+    </div>
+
+    @if (tasks.Count == 0)
+    {
+        <div class="empty-box">
+            No tasks available 😴
+        </div>
+    }
+    else
+    {
+        <div class="task-list">
+
+            @foreach (var item in tasks)
+            {
+                <div class="task-item @(item.IsDone ? "done" : "")">
+
+                    <input type="checkbox"
+                           checked="@item.IsDone"
+                           @onchange="(e => ToggleTask(item))" />
+
+                    <span class="task-text">
+                        @item.Title
+                    </span>
+
+                    <button class="delete-btn"
+                            @onclick="() => DeleteTask(item)">
+                        ❌
+                    </button>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>
+
+@code {
+
+    string newTask = "";
+
+    List<TaskItem> tasks = new();
+
+    protected override void OnInitialized()
+    {
+        LoadTasks();
+    }
+
+    void LoadTasks()
+    {
+        tasks = db.Tasks.ToList();
+    }
+
+    void AddTask()
+    {
+        if (!string.IsNullOrWhiteSpace(newTask))
+        {
+            var task = new TaskItem
+            {
+                Title = newTask,
+                IsDone = false
+            };
+
+            db.Tasks.Add(task);
+            db.SaveChanges();
+
+            newTask = "";
+            LoadTasks();
+        }
+    }
+
+    void ToggleTask(TaskItem item)
+    {
+        item.IsDone = !item.IsDone;
+
+        db.Tasks.Update(item);
+        db.SaveChanges();
+
+        LoadTasks();
+    }
+
+    void DeleteTask(TaskItem item)
+    {
+        db.Tasks.Remove(item);
+        db.SaveChanges();
+
+        LoadTasks();
+    }
+}
