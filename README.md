@@ -13,3 +13,7 @@ A Blazor Server Task Manager app with SQL Server backend using Entity Framework 
 - Entity Framework Core
 - SQL Server
 - Interactive Server Rendering
+
+
+## Status
+Project complete and tested locally.
