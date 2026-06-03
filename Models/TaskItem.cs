@@ -7,3 +7,5 @@
         public bool IsDone { get; set; }
     }
 }
+
+// Model reviewed - IsDone tracks completion state
