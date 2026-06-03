@@ -13,3 +13,4 @@ namespace BlazorToDO.Data
         public DbSet<TaskItem> Tasks { get; set; }
     }
 }
+// DbContext configured for Tasks table
